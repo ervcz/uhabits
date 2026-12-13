@@ -70,7 +70,7 @@ class WidgetBehaviorTest : BaseUnitTest() {
 
     @Test
     fun testOnEnterValue() {
-        behavior.onEnterValue(habit, today, " 12,5 ")
+        behavior.onEnterValue(habit, today, 0, " 12,5 ")
         verify {
             commandRunner.run(CreateRepetitionCommand(habitList, habit, today, 12500, ""))
         }
@@ -79,8 +79,8 @@ class WidgetBehaviorTest : BaseUnitTest() {
 
     @Test
     fun testOnEnterValue_invalidBringsTheNotificationBack() {
-        behavior.onEnterValue(habit, today, "twelve")
-        verify { notificationTray.reshow(habit) }
+        behavior.onEnterValue(habit, today, 1234, "twelve")
+        verify { notificationTray.reshow(habit, today, 1234) }
         verify(notCalled) { commandRunner.run(any()) }
     }
 

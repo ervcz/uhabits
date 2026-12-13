@@ -59,7 +59,7 @@ class PendingIntentFactory(
         )
 
     // Mutable: the system adds the text typed into the notification.
-    fun enterValue(habit: Habit, date: LocalDate): PendingIntent =
+    fun enterValue(habit: Habit, date: LocalDate, reminderTime: Long): PendingIntent =
         getBroadcast(
             context,
             4,
@@ -67,6 +67,7 @@ class PendingIntentFactory(
                 data = Uri.parse(habit.uriString)
                 action = WidgetReceiver.ACTION_ENTER_VALUE
                 putExtra("timestamp", date.unixTime)
+                putExtra("reminderTime", reminderTime)
             },
             getIntentTemplateFlags() or FLAG_UPDATE_CURRENT
         )

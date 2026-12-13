@@ -117,7 +117,7 @@ class AndroidNotificationTray(
         val enterAction = Action.Builder(
             R.drawable.ic_action_check,
             context.getString(R.string.enter),
-            pendingIntents.enterValue(habit, date)
+            pendingIntents.enterValue(habit, date, reminderTime)
         ).addRemoteInput(
             RemoteInput.Builder(WidgetReceiver.KEY_VALUE)
                 .setLabel(habit.unit.ifBlank { context.getString(R.string.enter) })
@@ -141,7 +141,9 @@ class AndroidNotificationTray(
             .setSound(null)
             .setWhen(reminderTime)
             .setShowWhen(true)
-            .setOngoing(preferences.shouldMakeNotificationsSticky(habit))
+            // Not for "repeat until done": some watches (e.g. Garmin) never get
+            // ongoing notifications, and the repeats bring the reminder back.
+            .setOngoing(preferences.shouldMakeNotificationsSticky() && !habit.repeatUntilDone)
             .setSilent(silent)
 
         if (habit.isNumerical) {

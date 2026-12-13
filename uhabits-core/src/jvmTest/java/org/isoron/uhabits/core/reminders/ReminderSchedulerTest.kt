@@ -387,6 +387,16 @@ class ReminderSchedulerTest : BaseUnitTest() {
     }
 
     @Test
+    fun testNag_otherEditsKeepThePendingRepeat() {
+        val scheduler = nagScheduler(minutes = 5)
+        habitList.add(habit)
+        assertTrue(scheduler.nag(habit, nagDay))
+        setFixedLocalTime(unixTime(2015, 1, 26, 13, 3))
+        editHabit(scheduler) { name = "renamed" }
+        assertEquals(unixTime(2015, 1, 26, 17, 5), nagPrefs.getSnoozeTime(habitId))
+    }
+
+    @Test
     fun testNag_turningTheSwitchOnStartsItForTheLatestUnansweredReminder() {
         // Day ends at 3 AM: at 01:00 the 26th's reminder is the latest, and
         // the 26th is not over yet.

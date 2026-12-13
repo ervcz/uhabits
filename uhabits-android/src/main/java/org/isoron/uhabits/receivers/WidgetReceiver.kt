@@ -108,7 +108,8 @@ class WidgetReceiver : BroadcastReceiver() {
                     val text = RemoteInput.getResultsFromIntent(intent)
                         ?.getCharSequence(KEY_VALUE)?.toString() ?: ""
                     Log.d(TAG, "onEnterValue habit=${data!!.habit.id} date=${data.date}")
-                    controller.onEnterValue(data.habit, data.date, text)
+                    val reminderTime = intent.getLongExtra("reminderTime", 0)
+                    controller.onEnterValue(data.habit, data.date, reminderTime, text)
                 }
                 ACTION_UPDATE_WIDGETS_VALUE -> {
                     setToday(computeToday(prefs.midnightDelayHours, 0))

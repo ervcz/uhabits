@@ -94,6 +94,13 @@ open class NotificationTray(
         }
     }
 
+    // Also works after a restart, when [active] has forgotten the notification
+    // (a typed value left unanswered keeps its "sending" spinner).
+    open fun reshow(habit: Habit, date: LocalDate, reminderTime: Long) {
+        val data = active.getOrPut(habit) { NotificationData(date, reminderTime) }
+        taskRunner.execute(ShowNotificationTask(habit, data))
+    }
+
     interface SystemTray {
         fun removeNotification(notificationId: Int)
 

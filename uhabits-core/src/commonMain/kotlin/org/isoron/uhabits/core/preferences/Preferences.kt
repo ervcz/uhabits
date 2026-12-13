@@ -23,7 +23,6 @@ import org.isoron.platform.time.LocalDate
 import org.isoron.platform.time.getFirstWeekdayNumberAccordingToLocale
 import org.isoron.platform.utils.StringUtils.Companion.joinLongs
 import org.isoron.platform.utils.StringUtils.Companion.splitLongs
-import org.isoron.uhabits.core.models.Habit
 import org.isoron.uhabits.core.models.HabitList
 import org.isoron.uhabits.core.ui.ThemeSwitcher
 import kotlin.math.max
@@ -161,12 +160,6 @@ open class Preferences(private val storage: Storage) {
 
     open fun shouldMakeNotificationsSticky(): Boolean {
         return storage.getBoolean("pref_sticky_notifications", false)
-    }
-
-    // "Repeat until done" overrides sticky: some watches (e.g. Garmin) never
-    // receive ongoing notifications, and the repeats bring the reminder back.
-    open fun shouldMakeNotificationsSticky(habit: Habit): Boolean {
-        return shouldMakeNotificationsSticky() && !habit.repeatUntilDone
     }
 
     // Minutes between repeats for habits set to "repeat until done".

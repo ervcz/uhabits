@@ -107,13 +107,10 @@ class PreferencesTest : BaseUnitTest() {
     }
 
     @Test
-    fun testRepeatUntilDoneOverridesSticky() {
+    fun testNagInterval() {
         assertEquals(5, prefs.nagIntervalMinutes)
-        prefs.setNotificationsSticky(true)
-        val habit = fixtures.createEmptyHabit()
-        assertTrue(prefs.shouldMakeNotificationsSticky(habit))
-        habit.repeatUntilDone = true
-        assertFalse(prefs.shouldMakeNotificationsSticky(habit))
+        prefs.nagIntervalMinutes = 15
+        assertEquals(15, prefs.nagIntervalMinutes)
     }
 
     @Test

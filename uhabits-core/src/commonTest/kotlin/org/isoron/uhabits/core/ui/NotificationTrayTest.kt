@@ -95,4 +95,12 @@ class NotificationTrayTest : BaseUnitTest() {
         tray.reshow(habit)
         assertEquals(listOf("show $today silently"), calls)
     }
+
+    @Test
+    fun testReshow_worksAfterARestart() {
+        // A fresh tray, as in a new process: nothing in [active] yet.
+        habit.reminder = Reminder(8, 30, WeekdayList.EVERY_DAY)
+        tray.reshow(habit, today, 0)
+        assertEquals(listOf("show $today silently"), calls)
+    }
 }

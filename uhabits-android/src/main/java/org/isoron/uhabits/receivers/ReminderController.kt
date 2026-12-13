@@ -71,8 +71,8 @@ class ReminderController(
         if (preferences.shouldMakeNotificationsSticky()) {
             // This is a workaround to keep sticky notifications non-dismissible in Android 14+.
             // If the notification is dismissed, we immediately reshow it.
-            // Also how "repeat until done" habits stay sticky: they cannot be
-            // ongoing (some watches skip those), so swiping brings them back.
+            // "Repeat until done" habits are never ongoing (see AndroidNotificationTray),
+            // so with sticky on, this is what brings them back after a swipe.
             notificationTray.reshow(habit)
         } else {
             notificationTray.cancel(habit)

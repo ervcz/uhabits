@@ -132,8 +132,7 @@ open class ReminderScheduler(
 
     private fun now() = DateUtils.applyTimezone(DateUtils.getLocalTime())
 
-    private fun calendarDay(time: Long) =
-        LocalDate.fromUnixTime(DateUtils.getStartOfDay(DateUtils.removeTimezone(time)))
+    private fun calendarDay(time: Long) = LocalDate.fromUnixTime(DateUtils.removeTimezone(time))
 
     @Synchronized
     open fun schedule(habit: Habit) {
