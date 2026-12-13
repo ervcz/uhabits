@@ -1,0 +1,20 @@
+keys:
+  users:
+    - &primary "age1ne543dc50a7fehhmu2sucjst7vq2ctehcx9g2erq72ucvfs2evfs2lqqpz"
+  hosts:
+    - &ervdesk "age1e5s68u9xr3mw6mquff3mh9msapvlfnt7waj58fefn62vmu54uydq06ymlt"
+    - &ervzen "age1zeqfajl552m85685f6vk23mh28tmc6pmc078fn35ucyse99r7p9q2cnr5k"
+  gpg:
+    - &yubikey "1BC893E517BB6491DD6E9F87429D01FD2DDC772A"
+
+# loop-fork.yaml: backup of the APK signing key (keystore_base64, password).
+# CI does not decrypt it; it reads the key from GitHub secrets (LOOP_*).
+creation_rules:
+  - path_regex: loop-fork\.yaml$
+    key_groups:
+      - age:
+          - *primary
+          - *ervdesk
+          - *ervzen
+        pgp:
+          - *yubikey
